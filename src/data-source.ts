@@ -14,10 +14,14 @@ export const AppDataSource = new DataSource({
   synchronize: true, // Auto-create tables (disable in production)
   logging: false,
   entities: [Profile],
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
+  extra: {
+    max: 1,  // Keep connection count low for the free tier
+  },
   migrations: [],
   subscribers: [],
-  extra: {
-    max: 20,               // connection pool size
-    connectionTimeoutMillis: 5000,
-  },
+  // extra: {
+  //   max: 20,               // connection pool size
+  //   connectionTimeoutMillis: 5000,
+  // },
 });
